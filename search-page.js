@@ -13,7 +13,10 @@ function scoreEvent(event, value) {
   const title = (event.title || '').toLocaleLowerCase();
   const category = (event.category || '').toLocaleLowerCase();
   const data = event.extraData || {};
-  const fields = [event.description, data.chineseName, data.organizer, data.notes, data.verificationNotes].filter(Boolean).join(' ').toLocaleLowerCase();
+  const fields = [event.description, event.venue, data.chineseName, data.organizer, data.notes, data.verificationNotes].filter(Boolean).join(' ').toLocaleLowerCase();
+  const words = q.split(/\s+/).filter(word => word.length > 1);
+  const searchableText = [title, category, fields].join(' ');
+  if (words.length > 1 && !words.every(word => searchableText.includes(word))) return 0;
   let score = 0;
   if (title === q) score += 120;
   else if (title.startsWith(q)) score += 95;
@@ -22,7 +25,6 @@ function scoreEvent(event, value) {
   if ((data.chineseName || '').toLocaleLowerCase().includes(q)) score += 66;
   if ((data.organizer || '').toLocaleLowerCase().includes(q)) score += 32;
   if (fields.includes(q)) score += 18;
-  const words = q.split(/\s+/).filter(word => word.length > 1);
   for (const word of words) {
     if (title.includes(word)) score += 15;
     else if (category.includes(word)) score += 10;
