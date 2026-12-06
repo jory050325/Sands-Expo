@@ -45,8 +45,4 @@ insightTabs.forEach(tab=>tab.addEventListener('click',()=>{
   insightTabs.forEach(item=>{const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;item.classList.toggle('is-active',selected);document.getElementById(item.getAttribute('aria-controls')).hidden=!selected});
 }));
 insightTabs.forEach((tab,index)=>tab.addEventListener('keydown',event=>{if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;event.preventDefault();const next=insightTabs[(index+(event.key==='ArrowRight'?1:-1)+insightTabs.length)%insightTabs.length];next.focus();next.click()}));
-const heroMotion=document.querySelector('.hero');
-if(heroMotion&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){requestAnimationFrame(()=>heroMotion.classList.add('hero-is-revealing'))}
-const heroArtwork=document.querySelector('.hero-art');
-if(heroMotion&&heroArtwork&&!reduceMotion)heroArtwork.addEventListener('animationend',event=>{if(event.animationName==='hero-image-reveal')heroMotion.classList.add('hero-reveal-complete')});
 window.addEventListener('pageshow',()=>document.querySelectorAll('.event-card.is-opening').forEach(card=>card.classList.remove('is-opening')));
