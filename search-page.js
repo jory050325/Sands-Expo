@@ -50,12 +50,7 @@ function titleMatchRank(event, value) {
 function rankedEvents(value) {
   return searchEvents.map(event => ({ event, score: scoreEvent(event, value), titleRank: titleMatchRank(event, value) }))
     .filter(item => item.score > 0)
-    .sort((a, b) => {
-      if (a.titleRank && b.titleRank && a.titleRank === b.titleRank) {
-        return startTime(b.event) - startTime(a.event) || b.score - a.score;
-      }
-      return b.titleRank - a.titleRank || b.score - a.score || startTime(b.event) - startTime(a.event);
-    });
+    .sort((a, b) => startTime(b.event) - startTime(a.event) || b.titleRank - a.titleRank || b.score - a.score);
 }
 
 function makeCard(event) {

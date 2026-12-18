@@ -5,11 +5,8 @@ window.EXPO_EVENTS = [
     "category": "Food & Hospitality",
     "quarter": "2022 Q2",
     "date": "2022-05-19 / 2022-05-21",
-    "venue": "Level 1 & Basement 2",
-    "floor": [
-      "L1",
-      "B2"
-    ],
+    "venue": "Floor unconfirmed (Level 1 or Basement 2)",
+    "floor": [],
     "halls": [],
     "image": "event-images-2022-2024/restaurant-asia-2022.webp",
     "images": [

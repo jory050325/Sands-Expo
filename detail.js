@@ -13,6 +13,13 @@ if (!event) {
   document.querySelector('#detail-date').textContent = (event.date || 'Dates to be announced').replaceAll('-', '.').replace(' / ', ' — ');
   document.querySelector('#detail-type').textContent = event.category;
   const venueFact = document.querySelector('#detail-venue');
+  const floorLink = document.querySelector('.detail-floor-link');
+  const assignedFloors = (event.floor || []).filter(floor => floor === 'L1' || floor === 'B2');
+  if (assignedFloors.length) {
+    floorLink.href = 'index.html?floor=' + encodeURIComponent(assignedFloors[0]) + '#venue';
+  } else {
+    floorLink.hidden = true;
+  }
   venueFact.textContent = event.venue || 'Sands Expo & Convention Centre';
   const venueStatusLabel = /已核实/.test(data.hallStatus || '') ? 'Verified' : /部分已知/.test(data.hallStatus || '') ? 'Partially confirmed' : /推测/.test(data.hallStatus || '') ? 'Estimated from previous editions' : /待定|待核实|未核实/.test(data.hallStatus || '') ? 'To be confirmed' : data.hallStatus;
   if (venueStatusLabel && venueStatusLabel !== 'Verified') venueFact.textContent += ' · ' + venueStatusLabel;
@@ -29,6 +36,7 @@ if (!event) {
   const imageButton = document.querySelector('#gallery-open');
   const galleryControls = document.querySelector('#gallery-controls');
   const galleryCount = document.querySelector('#gallery-count');
+  const galleryHint = document.querySelector('#gallery-hint');
   const lightbox = document.querySelector('#photo-lightbox');
   const lightboxImage = document.querySelector('#lightbox-image');
   let photoIndex = 0;
@@ -53,7 +61,8 @@ if (!event) {
   };
   if (photos.length) {
     image.classList.add('has-photos');
-    imageButton.setAttribute('aria-label', 'Double-click to enlarge photos of ' + event.title);
+    galleryHint.hidden = false;
+    imageButton.setAttribute('aria-label', 'Click or press Enter to enlarge photos of ' + event.title);
     galleryControls.hidden = photos.length < 2;
     setPhoto(0);
     const openPhotoViewer = () => {
@@ -66,7 +75,7 @@ if (!event) {
       document.body.classList.add('lightbox-open');
       document.querySelector('.lightbox-close').focus();
     };
-    imageButton.addEventListener('dblclick', openPhotoViewer);
+    imageButton.addEventListener('click', openPhotoViewer);
     imageButton.addEventListener('keydown', key => {
       if (key.key === 'Enter' || key.key === ' ') {
         key.preventDefault();
@@ -101,7 +110,7 @@ if (!event) {
   const cjk = /[\u3400-\u9fff]/;
   const englishValue = (value, fallback = '') => !value ? '' : cjk.test(String(value)) ? fallback : value;
   const floorLabel = (event.floor || []).map(floor => floor === 'L1' ? 'Level 1' : floor === 'B2' ? 'Basement 2' : '').filter(Boolean).join(' & ');
-  const floorValue = floorLabel ? floorLabel + (/推测/.test(data.floorRaw || '') ? ' (estimated)' : '') : '';
+  const floorValue = floorLabel ? floorLabel + (/推测/.test(data.floorRaw || '') ? ' (estimated)' : '') : /Level 1 或 Basement 2/.test(data.floorRaw || '') ? 'Unconfirmed (Level 1 or Basement 2)' : '';
   const hallStatus = /已核实/.test(data.hallStatus || '') ? 'Verified' : /部分已知/.test(data.hallStatus || '') ? 'Partially confirmed' : /推测/.test(data.hallStatus || '') ? 'Estimated from previous editions' : /待定/.test(data.hallStatus || '') ? 'To be confirmed' : englishValue(data.hallStatus);
   const areaValue = englishValue(data.exhibitionArea);
   const rows = [

@@ -577,3 +577,13 @@ body{font-size:15px}
       linear-gradient(0deg,rgba(9,22,17,.68) 0%,rgba(9,22,17,.1) 34%,rgba(19,42,35,.16) 100%)
   }
 }
+
+/* Feedback fixes: make data confidence and chart encoding explicit. */
+.event-card-top{flex-wrap:wrap}
+.event-location-status{margin-left:auto;padding:2px 5px;border:1px solid #cbb98f;color:#80683f;font-size:7px;letter-spacing:.02em;white-space:nowrap}
+.gallery-hint{position:absolute;z-index:3;right:14px;bottom:18px;padding:7px 10px;background:rgba(16,37,31,.82);color:#f7f4eb;font:500 10px 'Hanken Grotesk',sans-serif;letter-spacing:.04em;pointer-events:none}
+.detail-floor-link[hidden]{display:none!important}
+.time-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px;color:#85877e;font-size:7px;line-height:1.3}
+.time-legend i{width:40px;height:7px;background-color:#f5f2eb;background-image:linear-gradient(90deg,rgba(168,132,73,0),rgba(168,132,73,.75));border:1px solid #e6e0d3}
+.time-legend .time-unavailable-key{margin-left:auto;white-space:nowrap}
+.time-cell.is-unavailable{background:#f4f2ee!important;border:1px dashed #c9c6bd;color:#96958f;opacity:1}
